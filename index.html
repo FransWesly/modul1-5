@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Android - 5 Modul</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Belajar Android</h1>
+        <p>Pembelajaran Interaktif Android, Kotlin & Android Studio</p>
+    </header>
+
+    <nav class="tab-nav" role="tablist">
+        <a href="#modul-1" class="tab-item active" role="tab" data-modul="1">
+            <span class="tab-icon">📱</span>
+            <span class="tab-label">Modul 1</span>
+        </a>
+        <a href="#modul-2" class="tab-item" role="tab" data-modul="2">
+            <span class="tab-icon">✏️</span>
+            <span class="tab-label">Modul 2</span>
+        </a>
+        <a href="#modul-3" class="tab-item" role="tab" data-modul="3">
+            <span class="tab-icon">🧩</span>
+            <span class="tab-label">Modul 3</span>
+        </a>
+        <a href="#modul-4" class="tab-item" role="tab" data-modul="4">
+            <span class="tab-icon">📤</span>
+            <span class="tab-label">Modul 4</span>
+        </a>
+        <a href="#modul-5" class="tab-item" role="tab" data-modul="5">
+            <span class="tab-icon">🌐</span>
+            <span class="tab-label">Modul 5</span>
+        </a>
+    </nav>
+
+    <main class="container">
+        <section id="modul-1" class="modul-content active">
+            <div class="card">
+                <h2>📱 Pengenalan Aplikasi Mobile</h2>
+                <p>Modul ini menjelaskan dasar-dasar pengembangan aplikasi mobile, terutama platform Android.</p>
+
+                <h3>1. Apa itu Android?</h3>
+                <p>Android adalah sistem operasi berbasis <strong>Linux</strong> yang dirancang khusus untuk perangkat mobile seperti smartphone, tablet, dan lainnya. Android dikembangkan oleh <strong>Google</strong> dan pertama kali diluncurkan pada tahun 2008.</p>
+
+                <h3>2. Apa itu Kotlin?</h3>
+                <p>Kotlin adalah bahasa pemrograman resmi untuk pengembangan Android sejak Google I/O 2019. Keunggulan Kotlin:</p>
+                <ul>
+                    <li><strong>Concise</strong> — Sintaks yang ringkas dan mudah dibaca</li>
+                    <li><strong>Safe</strong> — Mencegah NullPointerException dengan type system yang kuat</li>
+                    <li><strong>Versatile</strong> — Bisa digunakan untuk Android, Web, Backend, dan lainnya</li>
+                    <li><strong>Interoperable</strong> — 100% interoperable dengan Java</li>
+                </ul>
+
+                <h3>3. Android Studio</h3>
+                <p>Android Studio adalah IDE resmi untuk pengembangan Android, berbasis <strong>IntelliJ IDEA</strong>. Fitur penting:</p>
+                <ul>
+                    <li><strong>Gradle</strong> — Build system untuk manajemen dependensi dan build otomatis</li>
+                    <li><strong>Emulator</strong> — Simulator perangkat Android untuk testing</li>
+                    <li><strong>SDK Manager</strong> — Manajemen Android SDK dan tools</li>
+                    <li><strong>AVD (Android Virtual Device)</strong> — Konfigurasi perangkat virtual</li>
+                </ul>
+
+                <h3>4. Struktur Proyek Android</h3>
+                <p>Struktur folder proyek Android yang utama:</p>
+                <div class="layout-demo">
+                    <div class="layout-box">
+                        <h4>app/</h4>
+                        <p>Folder utama aplikasi yang berisi kode sumber.</p>
+                        <ul>
+                            <li><strong>manifest/</strong> — AndroidManifest.xml (konfigurasi app)</li>
+                            <li><strong>java/</strong> — Kode sumber Kotlin/Java</li>
+                            <li><strong>res/</strong> — Resource (layout, gambar, string, warna)</li>
+                        </ul>
+                    </div>
+                    <div class="layout-box">
+                        <h4>Gradle Scripts</h4>
+                        <p>File konfigurasi build Gradle untuk mengelola dependensi dan setting build aplikasi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="modul-2" class="modul-content">
+            <div class="card">
+                <h2>✏️ Input Data & Toast</h2>
+                <p>Coba masukkan Nama dan NPM, lalu klik tombol untuk menampilkan pesan Toast.</p>
+
+                <div class="form-group">
+                    <label for="nama">Nama</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama kamu">
+                </div>
+
+                <div class="form-group">
+                    <label for="npm">NPM</label>
+                    <input type="text" id="npm" placeholder="Masukkan NPM kamu">
+                </div>
+
+                <button class="btn btn-primary" onclick="tampilkanToast()">
+                    Show Message
+                </button>
+            </div>
+
+            <script>
+            function tampilkanToast() {
+                const nama = document.getElementById('nama').value.trim();
+                const npm = document.getElementById('npm').value.trim();
+
+                if (!nama || !npm) {
+                    showToast('Mohon isi Nama dan NPM terlebih dahulu!');
+                    return;
+                }
+
+                showToast('Halo ' + nama + ' (NPM: ' + npm + ')');
+            }
+            </script>
+        </section>
+
+        <section id="modul-3" class="modul-content">
+            <div class="card">
+                <h2>🧩 Linear Layout & Relative Layout</h2>
+                <p>Modul ini menjelaskan dua jenis layout dasar di Android dan demonstrasi visualnya.</p>
+
+                <div id="login-page" class="sub-page active">
+                    <h3>Halaman Login <span style="font-size:0.8rem; color:var(--text-secondary);">(Linear Layout)</span></h3>
+                    <p>Elemen disusun secara vertikal (sesuai LinearLayout).</p>
+
+                    <div class="form-group">
+                        <label for="log-email">Email</label>
+                        <input type="email" id="log-email" placeholder="email@contoh.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="log-pass">Password</label>
+                        <input type="password" id="log-pass" placeholder="******">
+                    </div>
+                    <button class="btn btn-primary" onclick="showToast('Login berhasil!')">Login</button>
+                    <p style="margin-top:12px;">
+                        <a class="back-link" onclick="showPage('register-page')" style="margin:0;">Belum punya akun? Register</a>
+                    </p>
+                </div>
+
+                <div id="register-page" class="sub-page">
+                    <h3>Halaman Register <span style="font-size:0.8rem; color:var(--text-secondary);">(Relative Layout)</span></h3>
+                    <p>Elemen dapat diposisikan relatif terhadap elemen lain atau parent.</p>
+
+                    <div class="relative-box">
+                        <div class="rb" style="top:10px; left:10px;">Nama</div>
+                        <div class="rb" style="top:10px; right:10px;">Email</div>
+                        <div class="rb" style="bottom:60px; left:10px;">Password</div>
+                        <div class="rb" style="bottom:10px; right:10px;">Register</div>
+                    </div>
+
+                    <div class="form-group" style="margin-top:16px;">
+                        <label for="reg-nama">Nama</label>
+                        <input type="text" id="reg-nama" placeholder="Nama lengkap">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" placeholder="email@contoh.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-pass">Password</label>
+                        <input type="password" id="reg-pass" placeholder="******">
+                    </div>
+                    <button class="btn btn-primary" onclick="showToast('Registrasi berhasil!')">Register</button>
+                    <p style="margin-top:12px;">
+                        <a class="back-link" onclick="showPage('login-page')" style="margin:0;">Sudah punya akun? Login</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Demo Layout Visual</h2>
+                <p>Perbedaan penampilan <strong>LinearLayout</strong> dan <strong>RelativeLayout</strong>.</p>
+
+                <div class="layout-demo">
+                    <div class="layout-box">
+                        <h4>LinearLayout (Vertical)</h4>
+                        <div class="linear-vertical">
+                            <div class="box">A</div>
+                            <div class="box">B</div>
+                            <div class="box">C</div>
+                        </div>
+                        <p style="margin-top:8px; font-size:0.85rem; color:var(--text-secondary);">Elemen bertumpuk ke bawah satu per satu.</p>
+                    </div>
+
+                    <div class="layout-box">
+                        <h4>LinearLayout (Horizontal)</h4>
+                        <div class="linear-horizontal">
+                            <div class="box">A</div>
+                            <div class="box">B</div>
+                            <div class="box">C</div>
+                        </div>
+                        <p style="margin-top:8px; font-size:0.85rem; color:var(--text-secondary);">Elemen berbaris ke samping secara berurutan.</p>
+                    </div>
+                </div>
+
+                <div class="layout-demo" style="margin-top:0;">
+                    <div class="layout-box">
+                        <h4>RelativeLayout</h4>
+                        <div class="relative-box">
+                            <div class="rb" style="top:10px; align-self:flex-start; left:10px;">TextView</div>
+                            <div class="rb" style="top:50%; left:50%; transform:translate(-50%,-50%);">ImageView</div>
+                            <div class="rb" style="bottom:10px; align-self:flex-end; right:10px;">Button</div>
+                        </div>
+                        <p style="margin-top:8px; font-size:0.85rem; color:var(--text-secondary);">Elemen diposisikan relatif — misal di bawah, kiri, atau tengah.</p>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+            function showPage(pageId) {
+                document.querySelectorAll('.sub-page').forEach(el => el.classList.remove('active'));
+                document.getElementById(pageId).classList.add('active');
+            }
+            </script>
+        </section>
+
+        <section id="modul-4" class="modul-content">
+            <div class="card">
+                <h2>📤 Explicit Intent</h2>
+                <p>Kirim data dari halaman pertama ke halaman kedua menggunakan Intent eksplisit.</p>
+
+                <div id="intent-page1">
+                    <div class="form-group">
+                        <label for="int-nama">Nama</label>
+                        <input type="text" id="int-nama" placeholder="Nama lengkap">
+                    </div>
+                    <div class="form-group">
+                        <label for="int-email">Email</label>
+                        <input type="email" id="int-email" placeholder="email@contoh.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="int-telepon">No. Telepon</label>
+                        <input type="tel" id="int-telepon" placeholder="0812-3456-7890">
+                    </div>
+                    <button class="btn btn-primary" onclick="kirimIntent()">Send</button>
+                </div>
+
+                <div id="intent-page2" style="display:none;">
+                    <a class="back-link" onclick="kembaliIntent()">← Kembali</a>
+                    <h3>Data Diterima:</h3>
+                    <div class="card" style="background:#f1f8f4; border-left: 4px solid var(--primary);">
+                        <p><strong>Nama:</strong> <span id="hasil-nama"></span></p>
+                        <p><strong>Email:</strong> <span id="hasil-email"></span></p>
+                        <p><strong>No. Telepon:</strong> <span id="hasil-telepon"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+            function kirimIntent() {
+                const nama = document.getElementById('int-nama').value.trim();
+                const email = document.getElementById('int-email').value.trim();
+                const telepon = document.getElementById('int-telepon').value.trim();
+
+                if (!nama || !email || !telepon) {
+                    showToast('Mohon isi semua field terlebih dahulu!');
+                    return;
+                }
+
+                document.getElementById('hasil-nama').textContent = nama;
+                document.getElementById('hasil-email').textContent = email;
+                document.getElementById('hasil-telepon').textContent = telepon;
+
+                document.getElementById('intent-page1').style.display = 'none';
+                document.getElementById('intent-page2').style.display = 'block';
+                showToast('Data berhasil dikirim!');
+            }
+
+            function kembaliIntent() {
+                document.getElementById('intent-page2').style.display = 'none';
+                document.getElementById('intent-page1').style.display = 'block';
+            }
+            </script>
+        </section>
+
+        <section id="modul-5" class="modul-content">
+            <div class="card">
+                <h2>🌐 Implicit Intent</h2>
+                <p>Membuka aplikasi lain atau fitur sistem menggunakan Implicit Intent.</p>
+
+                <div class="btn-grid">
+                    <button class="btn btn-primary" onclick="bukaWebsite()">
+                        <span>🌍</span> Buka Website
+                    </button>
+                    <button class="btn btn-primary" onclick="bukaMaps()">
+                        <span>🗺️</span> Google Maps
+                    </button>
+                    <button class="btn btn-primary" onclick="bukaEmail()">
+                        <span>📧</span> Buka Email
+                    </button>
+                    <button class="btn btn-primary" onclick="bukaTelepon()">
+                        <span>📞</span> Telepon
+                    </button>
+                    <button class="btn btn-primary" onclick="document.getElementById('file-picker').click()">
+                        <span>🖼️</span> Pilih Gambar
+                    </button>
+                    <button class="btn btn-primary" onclick="bukaAlarm()">
+                        <span>⏰</span> Alarm
+                    </button>
+                </div>
+
+                <input type="file" id="file-picker" accept="image/*" style="display:none;" onchange="previewGambar(event)">
+                <img id="preview-img" class="preview-image" style="display:none;" alt="Preview Gambar">
+            </div>
+
+            <script>
+            function bukaWebsite() {
+                window.open('https://developer.android.com', '_blank');
+                showToast('Membuka developer.android.com...');
+            }
+
+            function bukaMaps() {
+                window.open('https://www.google.com/maps/search/Jayapura', '_blank');
+                showToast('Membuka Google Maps (Jayapura)...');
+            }
+
+            function bukaEmail() {
+                showToast('Membuka aplikasi Email...');
+                setTimeout(() => {
+                    window.location.href = 'mailto:test@example.com?subject=Halo dari Aplikasi&body=Assalamualaikum';
+                }, 500);
+            }
+
+            function bukaTelepon() {
+                showToast('Membuka Dialer...');
+                setTimeout(() => {
+                    window.location.href = 'tel:+62123456789';
+                }, 500);
+            }
+
+            function previewGambar(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const img = document.getElementById('preview-img');
+                        img.src = e.target.result;
+                        img.style.display = 'block';
+                        showToast('Gambar berhasil dipilih!');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+
+            function bukaAlarm() {
+                showToast('⏰ Alarm: Waktunya belajar Android!', 4000);
+
+                const sim = document.createElement('div');
+                sim.className = 'alarm-sim show';
+                sim.innerHTML = '<strong>Alarm!</strong><br>Waktunya belajar Android!';
+                document.body.appendChild(sim);
+
+                setTimeout(() => {
+                    sim.classList.remove('show');
+                    setTimeout(() => sim.remove(), 300);
+                }, 3000);
+            }
+            </script>
+        </section>
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
